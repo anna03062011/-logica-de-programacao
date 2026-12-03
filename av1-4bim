@@ -1,0 +1,59 @@
+
+acervo = [
+    {"codigo": 101, "titulo": "Dom Casmurro", "autor": "Machado de Assis", "paginas": 256, "disponivel": True},
+    {"codigo": 102, "titulo": "O Pequeno Príncipe", "autor": "Antoine de Saint-Exupéry", "paginas": 96, "disponivel": True},
+    {"codigo": 103, "titulo": "1984", "autor": "George Orwell", "paginas": 328, "disponivel": False},
+    {"codigo": 104, "titulo": "O Senhor dos Anéis", "autor": "J.R.R. Tolkien", "paginas": 423, "disponivel": True}
+]
+
+novo_livro = {
+    "codigo": 105,
+    "titulo": "Harry Potter",
+    "autor": "J.K. Rowling",
+    "paginas": 264,
+    "disponivel": True
+}
+
+acervo.append(novo_livro)
+
+print("Livros disponíveis com mais de 250 páginas:")
+
+for livro in acervo:
+    if livro["disponivel"] == True and livro["paginas"] > 250:
+        print(livro["titulo"], "-", livro["autor"])
+
+encontrado = False
+
+for livro in acervo:
+    if livro["codigo"] == 104:
+        encontrado = True
+        print("\nLivro encontrado:", livro["titulo"])
+
+        if livro["disponivel"] == True:
+            print("Está disponível.")
+        else:
+            print("Está emprestado.")
+
+        break
+
+if encontrado == False:
+    print("Código 104 não localizado no acervo.")
+
+codigo = int(input("\nDigite o código do livro para empréstimo: "))
+
+encontrado = False
+
+for livro in acervo:
+    if livro["codigo"] == codigo:
+        encontrado = True
+
+        if livro["disponivel"] == True:
+            livro["disponivel"] = False
+            print("Empréstimo realizado com sucesso!")
+        else:
+            print("Livro indisponível.")
+
+        break
+
+if encontrado == False:
+    print("Livro não localizado no acervo.")
